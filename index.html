@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spelling Spin</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="setup-screen" id="setupScreen">
+        <div class="brand-panel">
+          <div class="brand-copy">
+            <p class="eyebrow">Spelling practice game</p>
+            <h1>Spelling Spin</h1>
+            <p class="intro">Build a word list and spin</p>
+          </div>
+        </div>
+
+        <form class="setup-panel" id="setupForm">
+          <fieldset>
+            <legend>Players</legend>
+            <div class="player-count" role="radiogroup" aria-label="Number of players">
+              <label>
+                <input type="radio" name="playerCount" value="2" checked />
+                <span>2</span>
+              </label>
+              <label>
+                <input type="radio" name="playerCount" value="3" />
+                <span>3</span>
+              </label>
+            </div>
+            <div class="name-grid">
+              <label>
+                Player 1
+                <input id="player1" maxlength="14" placeholder="Player 1 name" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" />
+              </label>
+              <label>
+                Player 2
+                <input id="player2" maxlength="14" placeholder="Player 2 name" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" />
+              </label>
+              <label id="player3Wrap" class="is-hidden">
+                Player 3
+                <input id="player3" maxlength="14" placeholder="Player 3 name" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Edit words</legend>
+            <label class="word-box-label" for="wordInput">One word per line</label>
+            <textarea id="wordInput" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">exactly
+bravely
+pleasure
+dislocate
+island
+decide
+survey
+disadvantage
+ordinary
+promise</textarea>
+          </fieldset>
+
+          <button class="primary-button" type="submit">Start Game</button>
+        </form>
+      </section>
+
+      <section class="game-screen is-hidden" id="gameScreen" aria-live="polite">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Round <span id="roundNumber">1</span></p>
+            <h2 id="turnTitle">Player 1's turn</h2>
+          </div>
+          <div class="top-actions">
+            <button class="ghost-button" id="newRoundButton" type="button">Next Word</button>
+            <button class="ghost-button" id="resetButton" type="button">New Game</button>
+          </div>
+        </header>
+
+        <section class="scoreboard" id="scoreboard" aria-label="Scores"></section>
+
+        <section class="playfield">
+          <div class="wheel-area">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheelCanvas" width="480" height="480" aria-label="Prize wheel"></canvas>
+            <div class="wheel-pop is-hidden" id="wheelPop" aria-hidden="true"></div>
+            <div class="bankrupt-blast is-hidden" id="bankruptBlast" aria-hidden="true">
+              <div class="blast-core">BANKRUPT</div>
+              <span class="soot soot-a"></span>
+              <span class="soot soot-b"></span>
+              <span class="soot soot-c"></span>
+              <span class="soot soot-d"></span>
+              <span class="soot soot-e"></span>
+            </div>
+            <button class="spin-button" id="spinButton" type="button">Hold to Spin</button>
+            <p class="wheel-result" id="wheelResult">Spin to start your turn.</p>
+          </div>
+
+          <div class="puzzle-area">
+            <div class="word-stage">
+              <p class="eyebrow">Mystery word</p>
+              <div class="puzzle-word" id="puzzleWord" aria-label="Word puzzle"></div>
+            </div>
+
+            <div class="controls">
+              <div class="letter-control">
+                <label for="letterInput">Guess a letter</label>
+                <div class="input-row">
+                  <input id="letterInput" name="letter_only" maxlength="1" autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" aria-autocomplete="none" inputmode="text" />
+                  <button class="secondary-button" id="guessLetterButton" type="button">Guess</button>
+                </div>
+              </div>
+
+              <div class="solve-control">
+                <label for="solveInput">Spell the whole word</label>
+                <div class="input-row">
+                  <input id="solveInput" name="spelling_answer" autocomplete="new-password" autocorrect="off" autocapitalize="none" spellcheck="false" aria-autocomplete="none" />
+                  <button class="secondary-button" id="solveButton" type="button">Solve</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="used-letters">
+              <p class="eyebrow">Used letters</p>
+              <div id="usedLetters"></div>
+            </div>
+
+            <div class="message-log" id="messageLog" aria-live="assertive"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
